@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portal Desa Digital — Warga</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/warga-style.css">
+</head>
+<body class="bg-base font-sans text-t1">
+<div class="page active" id="page-pengumuman">
+  <div class="sidebar-fixed">
+    <div class="flex items-center gap-2 px-4 py-4 border-b border-border"><div class="w-7 h-7 rounded-lg bg-brand flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="text-[13px] font-semibold text-t1 leading-tight">Portal Desa<br>Digital</div></div>
+    <nav class="py-3 flex-1">
+      <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">MENU</div>
+      <a class="sb-item" onclick="go('dashboard')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Beranda</a>
+      <a class="sb-item" onclick="go('surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="1"/><line x1="5.5" y1="9" x2="9" y2="9" stroke="currentColor" stroke-width="1"/></svg>Permohonan Surat</a>
+      <a class="sb-item" onclick="go('tamu')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Lapor Tamu</a>
+      <a class="sb-item" onclick="go('lingkungan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><line x1="8" y1="5" x2="8" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="10.5" r=".8" fill="currentColor"/></svg>Laporan Lingkungan</a>
+      <a class="sb-item active" onclick="go('pengumuman')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="9" x2="10" y2="9" stroke="currentColor" stroke-width="1"/></svg>Arsip Pengumuman</a>
+      <div class="mx-4 my-3 border-t border-border"></div>
+      <a class="sb-item" onclick="go('profil')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Profil Saya</a>
+    </nav>
+    <div class="px-4 py-4 border-t border-border"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-brand-light text-brand-dark flex items-center justify-center text-[11px] font-semibold flex-shrink-0">BS</div><div><div class="text-[13px] font-semibold">Budi Santoso</div><div class="text-[11px] text-t3">Warga · RT 001</div></div></div></div>
+  </div>
+  <div class="main flex flex-col min-h-screen">
+    <div class="h-[52px] bg-surface border-b border-border flex items-center px-6 gap-2 sticky top-0 z-10 text-[13px]">
+      <a class="text-t3 cursor-pointer hover:text-brand" onclick="go('dashboard')">Beranda</a><span class="text-t3">/</span>
+      <strong class="text-t1">Arsip Pengumuman</strong>
+    </div>
+    <div class="p-6 flex flex-col gap-4">
+      <div class="flex gap-3 items-center bg-brand-light rounded-xl px-4 py-3">
+        <div class="w-8 h-8 rounded-lg bg-[#25D366] flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 00-5.1 9.18L1 13l2.9-.85A6 6 0 107 1z" fill="white"/></svg></div>
+        <p class="text-[12px] text-brand-dark">Pengumuman dari RT/RW dikirim langsung ke <strong>WhatsApp</strong> kamu. Halaman ini hanya menampilkan <strong>arsip</strong> untuk referensi.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative flex-1">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-t3" width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 9.5L12 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <input class="w-full h-9 pl-8 pr-3 rounded-md border border-border text-[13px] bg-surface focus:outline-none focus:border-brand" type="text" placeholder="Cari pengumuman..."/>
+        </div>
+        <div class="flex gap-1.5">
+          <button class="px-3 py-1.5 rounded-full text-[12px] bg-brand-light border border-[#5DCAA5] text-brand-dark font-semibold">Semua</button>
+          <button class="px-3 py-1.5 rounded-full text-[12px] border border-border text-t2 bg-surface">Bulan ini</button>
+          <button class="px-3 py-1.5 rounded-full text-[12px] border border-border text-t2 bg-surface">RT 001</button>
+          <button class="px-3 py-1.5 rounded-full text-[12px] border border-border text-t2 bg-surface">RW 001</button>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <div class="ann-card unread">
+          <div class="w-9 h-9 rounded-xl bg-brand-light flex items-center justify-center flex-shrink-0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="#1D9E75" stroke-width="1.2"/></svg></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1"><span class="text-[11px] text-t3">RT 001</span><div class="w-1 h-1 rounded-full bg-t3"></div><span class="text-[11px] text-t3">20 Apr 2025</span></div>
+            <div class="text-[14px] font-semibold text-t1 mb-1">Kerja bakti minggu ini</div>
+            <div class="text-[12px] text-t2 leading-relaxed line-clamp-2">Seluruh warga RT 001 diharapkan hadir pada kegiatan kerja bakti hari Minggu, 20 April 2025 pukul 07.00 WIB di depan pos ronda.</div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="bdg bdg-green text-[10px]">Baru</span>
+              <span class="flex items-center gap-1 text-[11px] font-semibold text-brand bg-brand-light px-2 py-0.5 rounded-full"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><rect width="10" height="10" rx="2.5" fill="#25D366"/><path d="M5 2a3 3 0 00-2.55 4.58L2 8l1.47-.43A3 3 0 105 2z" fill="white"/></svg>Dikirim via WA</span>
+              <span class="text-[12px] text-brand ml-auto cursor-pointer">Lihat selengkapnya</span>
+            </div>
+          </div>
+        </div>
+        <div class="ann-card unread">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center flex-shrink-0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="#BA7517" stroke-width="1.2"/></svg></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1"><span class="text-[11px] text-t3">RT 002</span><div class="w-1 h-1 rounded-full bg-t3"></div><span class="text-[11px] text-t3">18 Apr 2025</span></div>
+            <div class="text-[14px] font-semibold text-t1 mb-1">Pengumuman iuran bulanan</div>
+            <div class="text-[12px] text-t2 leading-relaxed line-clamp-2">Diingatkan kembali kepada seluruh warga RT 002 bahwa iuran kebersihan bulan April 2025 sebesar Rp10.000 harap segera dilunasi.</div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="bdg bdg-green text-[10px]">Baru</span>
+              <span class="flex items-center gap-1 text-[11px] font-semibold text-brand bg-brand-light px-2 py-0.5 rounded-full"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><rect width="10" height="10" rx="2.5" fill="#25D366"/><path d="M5 2a3 3 0 00-2.55 4.58L2 8l1.47-.43A3 3 0 105 2z" fill="white"/></svg>Dikirim via WA</span>
+              <span class="text-[12px] text-brand ml-auto cursor-pointer">Lihat selengkapnya</span>
+            </div>
+          </div>
+        </div>
+        <div class="ann-card">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="#378ADD" stroke-width="1.2"/></svg></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1"><span class="text-[11px] text-t3">RT 001</span><div class="w-1 h-1 rounded-full bg-t3"></div><span class="text-[11px] text-t3">2 Apr 2025</span></div>
+            <div class="text-[14px] font-semibold text-t1 mb-1">Posyandu bulan Mei</div>
+            <div class="text-[12px] text-t2 leading-relaxed line-clamp-2">Posyandu balita dan lansia akan dilaksanakan pada Jumat, 2 Mei 2025 pukul 09.00 di Balai Warga RT 001.</div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="flex items-center gap-1 text-[11px] font-semibold text-brand bg-brand-light px-2 py-0.5 rounded-full"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><rect width="10" height="10" rx="2.5" fill="#25D366"/><path d="M5 2a3 3 0 00-2.55 4.58L2 8l1.47-.43A3 3 0 105 2z" fill="white"/></svg>Dikirim via WA</span>
+              <span class="text-[12px] text-brand ml-auto cursor-pointer">Lihat selengkapnya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function go(page) { window.location.href = page + '.html'; }
+</script>
+</body>
+</html>

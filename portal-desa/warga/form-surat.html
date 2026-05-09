@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portal Desa Digital — Warga</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="../assets/js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/warga-style.css">
+</head>
+<body class="bg-base font-sans text-t1">
+<div class="page active" id="page-form-surat">
+  <div class="sidebar-fixed">
+    <div class="flex items-center gap-2 px-4 py-4 border-b border-border"><div class="w-7 h-7 rounded-lg bg-brand flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="text-[13px] font-semibold text-t1 leading-tight">Portal Desa<br>Digital</div></div>
+    <nav class="py-3 flex-1">
+      <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">MENU</div>
+      <a class="sb-item" onclick="go('dashboard')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Beranda</a>
+      <a class="sb-item active" onclick="go('surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="1"/><line x1="5.5" y1="9" x2="9" y2="9" stroke="currentColor" stroke-width="1"/></svg>Permohonan Surat</a>
+      <a class="sb-item" onclick="go('tamu')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Lapor Tamu</a>
+      <a class="sb-item" onclick="go('lingkungan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><line x1="8" y1="5" x2="8" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="10.5" r=".8" fill="currentColor"/></svg>Laporan Lingkungan</a>
+      <a class="sb-item" onclick="go('pengumuman')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="9" x2="10" y2="9" stroke="currentColor" stroke-width="1"/></svg>Arsip Pengumuman</a>
+      <div class="mx-4 my-3 border-t border-border"></div>
+      <a class="sb-item" onclick="go('profil')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Profil Saya</a>
+    </nav>
+    <div class="px-4 py-4 border-t border-border"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-brand-light text-brand-dark flex items-center justify-center text-[11px] font-semibold flex-shrink-0">BS</div><div><div class="text-[13px] font-semibold">Budi Santoso</div><div class="text-[11px] text-t3">Warga · RT 001</div></div></div></div>
+  </div>
+  <div class="main flex flex-col min-h-screen">
+    <div class="h-[52px] bg-surface border-b border-border flex items-center px-6 gap-2 sticky top-0 z-10 text-[13px]">
+      <a class="text-t3 cursor-pointer hover:text-brand" onclick="go('dashboard')">Beranda</a><span class="text-t3">/</span>
+      <a class="text-t3 cursor-pointer hover:text-brand" onclick="go('surat')">Permohonan Surat</a><span class="text-t3">/</span>
+      <strong class="text-t1">Ajukan Baru</strong>
+    </div>
+    <div class="p-6 flex flex-col gap-4">
+      <div class="step-bar mb-2">
+        <div class="step-item done"><div class="step-dot done"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M2 4.5l2 2L7 2.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="step-label active">Pilih jenis</div></div>
+        <div class="step-item active"><div class="step-dot active">2</div><div class="step-label active">Isi detail</div></div>
+        <div class="step-item"><div class="step-dot idle">3</div><div class="step-label">Konfirmasi</div></div>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-5">
+        <div class="text-[13px] font-semibold text-t1 mb-3">Pilih Jenis Surat</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="type-card selected">
+            <div class="w-8 h-8 rounded-lg bg-brand-light flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="#1D9E75" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#1D9E75" stroke-width="1"/><line x1="5.5" y1="9" x2="9" y2="9" stroke="#1D9E75" stroke-width="1"/></svg></div>
+            <div><div class="text-[13px] font-semibold text-t1">Surat Domisili</div><div class="text-[11px] text-t2 mt-0.5">Keterangan tempat tinggal warga</div></div>
+          </div>
+          <div class="type-card">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="#378ADD" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#378ADD" stroke-width="1"/></svg></div>
+            <div><div class="text-[13px] font-semibold text-t1">Pengantar KTP</div><div class="text-[11px] text-t2 mt-0.5">Pembuatan atau perpanjangan KTP</div></div>
+          </div>
+          <div class="type-card">
+            <div class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="#BA7517" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#BA7517" stroke-width="1"/></svg></div>
+            <div><div class="text-[13px] font-semibold text-t1">Tidak Mampu</div><div class="text-[11px] text-t2 mt-0.5">Untuk beasiswa atau bantuan sosial</div></div>
+          </div>
+          <div class="type-card">
+            <div class="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="#534AB7" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="#534AB7" stroke-width="1"/></svg></div>
+            <div><div class="text-[13px] font-semibold text-t1">Keterangan Usaha</div><div class="text-[11px] text-t2 mt-0.5">Surat keterangan memiliki usaha di RT</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-5">
+        <div class="text-[13px] font-semibold text-t1 mb-3">Detail Permohonan</div>
+        <div class="flex gap-2 items-start bg-blue-50 rounded-lg p-3 mb-4">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5"><circle cx="8" cy="8" r="6.5" stroke="#378ADD" stroke-width="1"/><line x1="8" y1="7" x2="8" y2="11" stroke="#378ADD" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="5" r=".7" fill="#378ADD"/></svg>
+          <p class="text-[12px] text-blue-800">Persyaratan surat domisili: <strong>KTP dan Kartu Keluarga (KK)</strong>. Siapkan dokumen sebelum mengajukan.</p>
+        </div>
+        <div class="mb-3">
+          <label class="block text-[13px] font-medium text-t2 mb-1">Keperluan / tujuan penggunaan</label>
+          <textarea class="w-full h-20 px-3 py-2 rounded-md border border-border text-[14px] focus:outline-none focus:border-brand resize-none" placeholder="Contoh: Untuk keperluan pendaftaran beasiswa kampus semester ganjil 2025..."></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-1">
+          <div><label class="block text-[13px] font-medium text-t2 mb-1">Nama lengkap</label><input class="w-full h-9 px-3 rounded-md border border-border text-[14px] bg-base text-t2" value="Budi Santoso" readonly/></div>
+          <div><label class="block text-[13px] font-medium text-t2 mb-1">NIK</label><input class="w-full h-9 px-3 rounded-md border border-border text-[14px] bg-base text-t2 font-mono" value="3201010101010004" readonly/></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div><label class="block text-[13px] font-medium text-t2 mb-1">RT</label><input class="w-full h-9 px-3 rounded-md border border-border text-[14px] bg-base text-t2" value="RT 001" readonly/></div>
+          <div><label class="block text-[13px] font-medium text-t2 mb-1">RW</label><input class="w-full h-9 px-3 rounded-md border border-border text-[14px] bg-base text-t2" value="RW 001" readonly/></div>
+        </div>
+        <p class="text-[11px] text-t3 mb-4">Data diri diambil otomatis dari profil akun kamu.</p>
+        <div class="flex justify-end gap-2">
+          <button class="px-4 py-2 rounded-md border border-border text-[13px] text-t1" onclick="go('surat')">Batal</button>
+          <button class="px-4 py-2 rounded-md bg-brand text-white text-[13px] font-semibold" onclick="go('surat')">Lanjut ke konfirmasi →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function go(page) { window.location.href = page + '.html'; }
+</script>
+</body>
+</html>
